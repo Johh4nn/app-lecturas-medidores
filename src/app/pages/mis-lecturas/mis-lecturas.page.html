@@ -1,0 +1,67 @@
+<!-- ========================================== -->
+<!-- 5. src/app/pages/mis-lecturas/mis-lecturas.page.html -->
+<!-- ========================================== -->
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mis Lecturas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div *ngIf="!cargando && lecturas.length === 0" class="empty-state">
+    <ion-icon name="document-text-outline" size="large" color="medium"></ion-icon>
+    <h2>No hay lecturas registradas</h2>
+    <p>Las lecturas que registres aparecerán aquí</p>
+    <ion-button routerLink="/nueva-lectura">
+      <ion-icon name="add" slot="start"></ion-icon>
+      Nueva Lectura
+    </ion-button>
+  </div>
+
+  <ion-list *ngIf="lecturas.length > 0">
+    <ion-item-sliding *ngFor="let lectura of lecturas">
+      <ion-item button (click)="verDetalle(lectura)">
+        <ion-thumbnail slot="start" *ngIf="lectura.foto_medidor_url">
+          <img [src]="lectura.foto_medidor_url" alt="Foto del medidor">
+        </ion-thumbnail>
+        <ion-icon 
+          name="water-outline" 
+          slot="start" 
+          size="large" 
+          color="primary" 
+          *ngIf="!lectura.foto_medidor_url">
+        </ion-icon>
+        
+        <ion-label>
+          <h2><strong>{{ lectura.numero_medidor }}</strong></h2>
+          <h3>Lectura: {{ lectura.valor_lectura }} m³</h3>
+          <p>{{ formatearFecha(lectura.creado_en) }}</p>
+          <p *ngIf="lectura.observaciones" class="observaciones">
+            {{ lectura.observaciones }}
+          </p>
+        </ion-label>
+
+        <ion-icon name="chevron-forward" slot="end"></ion-icon>
+      </ion-item>
+
+      <ion-item-options>
+        <ion-item-option color="primary" (click)="abrirEnMaps(lectura)">
+          <ion-icon name="location" slot="icon-only"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button routerLink="/nueva-lectura">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

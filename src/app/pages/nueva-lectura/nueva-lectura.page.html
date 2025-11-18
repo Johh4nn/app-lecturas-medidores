@@ -1,0 +1,131 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nueva Lectura</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Datos del Medidor</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="floating">Número de Medidor *</ion-label>
+        <ion-input
+          type="text"
+          [(ngModel)]="lectura.numero_medidor"
+          placeholder="Ej: MED-12345">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Valor de Lectura (m³) *</ion-label>
+        <ion-input
+          type="number"
+          [(ngModel)]="lectura.valor_lectura"
+          placeholder="0.00">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Observaciones</ion-label>
+        <ion-textarea
+          [(ngModel)]="lectura.observaciones"
+          rows="3"
+          placeholder="Comentarios adicionales...">
+        </ion-textarea>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Fotografías</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- Foto del Medidor -->
+      <div class="foto-section">
+        <h3>Foto del Medidor *</h3>
+        <div *ngIf="!fotoMedidorBase64" class="foto-placeholder">
+          <ion-button (click)="tomarFotoMedidor()" expand="block">
+            <ion-icon name="camera" slot="start"></ion-icon>
+            Tomar Foto
+          </ion-button>
+        </div>
+        <div *ngIf="fotoMedidorBase64" class="foto-preview">
+          <img [src]="fotoMedidorBase64" alt="Foto del medidor">
+          <ion-button 
+            (click)="eliminarFotoMedidor()" 
+            fill="clear" 
+            color="danger"
+            size="small">
+            <ion-icon name="trash" slot="start"></ion-icon>
+            Eliminar
+          </ion-button>
+        </div>
+      </div>
+
+      <!-- Foto de la Fachada -->
+      <div class="foto-section">
+        <h3>Foto de la Fachada</h3>
+        <div *ngIf="!fotoFachadaBase64" class="foto-placeholder">
+          <ion-button (click)="tomarFotoFachada()" expand="block" fill="outline">
+            <ion-icon name="camera" slot="start"></ion-icon>
+            Tomar Foto
+          </ion-button>
+        </div>
+        <div *ngIf="fotoFachadaBase64" class="foto-preview">
+          <img [src]="fotoFachadaBase64" alt="Foto de la fachada">
+          <ion-button 
+            (click)="eliminarFotoFachada()" 
+            fill="clear" 
+            color="danger"
+            size="small">
+            <ion-icon name="trash" slot="start"></ion-icon>
+            Eliminar
+          </ion-button>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Ubicación GPS</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-button 
+        (click)="obtenerUbicacion()" 
+        expand="block"
+        [color]="ubicacionObtenida ? 'success' : 'primary'">
+        <ion-icon [name]="ubicacionObtenida ? 'checkmark-circle' : 'location'" slot="start"></ion-icon>
+        {{ ubicacionObtenida ? 'Ubicación obtenida' : 'Obtener Ubicación' }}
+      </ion-button>
+
+      <div *ngIf="ubicacionObtenida" class="ubicacion-info">
+        <ion-item>
+          <ion-label>
+            <p><strong>Latitud:</strong> {{ lectura.latitud | number:'1.6-6' }}</p>
+            <p><strong>Longitud:</strong> {{ lectura.longitud | number:'1.6-6' }}</p>
+          </ion-label>
+        </ion-item>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-button 
+    (click)="guardarLectura()" 
+    expand="block" 
+    color="success"
+    class="ion-margin-top">
+    <ion-icon name="save" slot="start"></ion-icon>
+    Guardar Lectura
+  </ion-button>
+</ion-content>

@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Dashboard</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarSesion()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card *ngIf="usuario">
+    <ion-card-header>
+      <ion-card-subtitle>Bienvenido/a</ion-card-subtitle>
+      <ion-card-title>{{ usuario.nombre }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-chip [color]="esAdministrador ? 'success' : 'primary'">
+        <ion-icon [name]="esAdministrador ? 'shield-checkmark' : 'person'"></ion-icon>
+        <ion-label>{{ usuario.rol | titlecase }}</ion-label>
+      </ion-chip>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="menu-grid">
+    <ion-card button (click)="irANuevaLectura()" class="menu-card">
+      <ion-card-content class="card-content-center">
+        <ion-icon name="add-circle" size="large" color="primary"></ion-icon>
+        <h2>Nueva Lectura</h2>
+        <p>Registrar una nueva medición</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card button (click)="irAMisLecturas()" class="menu-card">
+      <ion-card-content class="card-content-center">
+        <ion-icon name="list" size="large" color="secondary"></ion-icon>
+        <h2>Mis Lecturas</h2>
+        <p>Ver mis registros</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card button (click)="irATodasLasLecturas()" *ngIf="esAdministrador" class="menu-card">
+      <ion-card-content class="card-content-center">
+        <ion-icon name="analytics" size="large" color="tertiary"></ion-icon>
+        <h2>Todas las Lecturas</h2>
+        <p>Ver todos los registros</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
