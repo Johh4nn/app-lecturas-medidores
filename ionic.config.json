@@ -1,0 +1,7 @@
+{
+  "name": "app-lecturas-medidores",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
